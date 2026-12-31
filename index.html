@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Fest Tickets</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <h1>Rangmanch College Fest 2027</h1>
+    <p>Book your passes for three events. Pay at the venue.</p>
+  </header>
+
+  <main>
+    <!-- Step 1: event cards (created by script.js) -->
+    <section id="events-section">
+      <h2>Events</h2>
+      <div class="event-grid" id="event-list"></div>
+    </section>
+
+    <!-- Step 2: booking form -->
+    <section class="panel" id="booking-section">
+      <h2>Book Your Pass</h2>
+      <form id="booking-form" novalidate>
+        <label for="event">Event</label>
+        <select id="event"></select>
+        <p class="error" id="event-error"></p>
+
+        <label for="name">Full Name</label>
+        <input type="text" id="name" maxlength="50" autocomplete="name">
+        <p class="error" id="name-error"></p>
+
+        <label for="phone">Phone (10 digits)</label>
+        <input type="tel" id="phone" maxlength="10" inputmode="numeric" autocomplete="tel">
+        <p class="error" id="phone-error"></p>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" autocomplete="email">
+        <p class="error" id="email-error"></p>
+
+        <label for="tickets">Number of Passes (1 to 5)</label>
+        <input type="number" id="tickets" min="1" max="5" value="1">
+        <p class="error" id="tickets-error"></p>
+
+        <p class="total">Total: <strong id="total">₹0</strong></p>
+        <button type="submit" class="btn">Confirm Booking</button>
+      </form>
+    </section>
+
+    <!-- Step 3: confirmation and printable ticket -->
+    <section class="panel" id="ticket-section" hidden>
+      <h2>Your Ticket</h2>
+      <div class="ticket" id="ticket"></div>
+      <button type="button" class="btn" id="print-button">Print Ticket</button>
+      <button type="button" class="btn btn-light" id="close-button">Close</button>
+    </section>
+
+    <!-- Extra feature: find or cancel a booking -->
+    <section class="panel" id="find-section">
+      <h2>My Booking</h2>
+      <form id="find-form" novalidate>
+        <label for="booking-id">Booking ID</label>
+        <input type="text" id="booking-id" placeholder="e.g. FEST-AB12CD">
+        <label for="find-phone">Phone used for booking</label>
+        <input type="tel" id="find-phone" maxlength="10" inputmode="numeric">
+        <p class="error" id="find-error"></p>
+        <button type="submit" class="btn">Find Ticket</button>
+        <button type="button" class="btn btn-light" id="cancel-button" hidden>Cancel Booking</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>Week 3 Project · Vertexworth Technologies</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
